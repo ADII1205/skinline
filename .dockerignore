@@ -1,0 +1,14 @@
+.git
+.gitignore
+.github
+.env
+.env.*
+node_modules
+docs
+test
+*.md
+
+# The image needs no build output or screenshots; keep the layer small and
+# the build context fast to upload.
+Dockerfile
+docker-compose.yml
