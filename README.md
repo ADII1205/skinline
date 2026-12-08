@@ -82,6 +82,7 @@ GitHub rate limits make a small always-on instance the better fit.
 
 | Endpoint | Purpose |
 | --- | --- |
+| `GET /healthz` | Liveness probe — `{ "status": "ok", "uptime": 42, "cacheEntries": 0 }` |
 | `GET /api/meta` | Themes, templates and section registry |
 | `GET /api/render?username=&theme=&mode=&sections=&motion=` | Section URLs + Markdown + preview HTML |
 | `GET /api/readme?username=&theme=&mode=&sections=` | Markdown only (`text/markdown`) |

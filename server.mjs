@@ -776,6 +776,14 @@ async function handle(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`)
   const pathname = decodeURIComponent(url.pathname)
 
+  if (pathname === '/healthz') {
+    return send(res, 200, JSON.stringify({
+      status: 'ok',
+      uptime: Math.round(process.uptime()),
+      cacheEntries: cache.size,
+    }))
+  }
+
   if (pathname === '/api/meta') {
     return send(res, 200, JSON.stringify({
       themes: Object.fromEntries(Object.entries(THEMES).map(([k, v]) => [k, { label: v.label, dark: v.dark, light: v.light }])),
