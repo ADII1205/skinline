@@ -33,6 +33,9 @@ jobs:
           node --check server.mjs
           node --check public/app.js
 
+      - name: Test
+        run: node --test
+
       - name: Confirm no runtime dependencies
         run: |
           node -e "
