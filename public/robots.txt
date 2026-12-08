@@ -1,0 +1,7 @@
+# skinline is a public tool; let crawlers index the builder.
+User-agent: *
+Allow: /
+
+# Rendered sections are user-specific images, not pages worth indexing on
+# their own. They stay reachable — just not prioritised.
+Disallow: /api/section/
