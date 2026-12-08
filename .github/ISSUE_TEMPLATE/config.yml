@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or usage help
+    url: https://github.com/ADII1205/skinline/discussions
+    about: Ask how to use skinline, share your profile README, or discuss ideas.
+  - name: Security vulnerability
+    url: https://github.com/ADII1205/skinline/security/advisories/new
+    about: Report security issues privately — please do not open a public issue.

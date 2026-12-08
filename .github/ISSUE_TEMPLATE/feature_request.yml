@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a new section, theme, template, or API improvement
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you unable to do today?
+      placeholder: I want a section that lists my latest releases, not just repos.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it look or behave? Sketch the URL or markdown if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This can be built without adding a runtime dependency
+          required: false
+        - label: I am willing to open a pull request for this
+          required: false
