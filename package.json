@@ -1,0 +1,25 @@
+{
+  "name": "skinline",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Turn a GitHub username into a finished profile README — hosted SVG sections, themes and templates, zero dependencies.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "github",
+    "readme",
+    "profile",
+    "generator",
+    "svg",
+    "readme-generator",
+    "github-profile"
+  ],
+  "license": "MIT"
+}
