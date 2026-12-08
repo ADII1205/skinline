@@ -95,15 +95,15 @@
 
     <!-- ---------------- output ---------------- -->
     <section class="output" aria-label="Output">
-      <div class="tabs" role="tablist">
-        <button role="tab" class="tab active" data-tab="preview" aria-selected="true">Preview</button>
-        <button role="tab" class="tab" data-tab="markdown" aria-selected="false">Markdown</button>
+      <div class="tabs" role="tablist" aria-label="Output view">
+        <button role="tab" id="tab-preview" class="tab active" data-tab="preview" aria-selected="true" aria-controls="pane-preview" tabindex="0">Preview</button>
+        <button role="tab" id="tab-markdown" class="tab" data-tab="markdown" aria-selected="false" aria-controls="pane-markdown" tabindex="-1">Markdown</button>
         <div class="tabs-spacer"></div>
         <button class="btn small" id="copyBtn">Copy Markdown</button>
         <button class="btn small" id="downloadBtn">Download README.md</button>
       </div>
 
-      <div class="pane" id="pane-preview">
+      <div class="pane" id="pane-preview" role="tabpanel" aria-labelledby="tab-preview" tabindex="0">
         <div class="skeleton" id="skeleton" hidden>
           <span class="sk-block" style="height:200px"></span>
           <span class="sk-block" style="height:150px"></span>
@@ -112,7 +112,7 @@
         <iframe id="preview" title="README live preview" sandbox="allow-same-origin"></iframe>
       </div>
 
-      <div class="pane hidden" id="pane-markdown">
+      <div class="pane hidden" id="pane-markdown" role="tabpanel" aria-labelledby="tab-markdown" tabindex="0">
         <pre class="code"><code id="mdOut"></code></pre>
       </div>
 

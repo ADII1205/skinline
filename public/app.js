@@ -320,14 +320,33 @@ function wire() {
     })
   })
 
-  $$('.tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      $$('.tab').forEach((t) => {
-        t.classList.toggle('active', t === tab)
-        t.setAttribute('aria-selected', String(t === tab))
-      })
-      $('#pane-preview').classList.toggle('hidden', tab.dataset.tab !== 'preview')
-      $('#pane-markdown').classList.toggle('hidden', tab.dataset.tab !== 'markdown')
+  // WAI-ARIA tabs: click and arrow keys both switch panes, and only the
+  // selected tab is in the tab order (roving tabindex).
+  const tabs = $$('.tab')
+  function selectTab(tab, { focus = false } = {}) {
+    for (const t of tabs) {
+      const selected = t === tab
+      t.classList.toggle('active', selected)
+      t.setAttribute('aria-selected', String(selected))
+      t.tabIndex = selected ? 0 : -1
+    }
+    $('#pane-preview').classList.toggle('hidden', tab.dataset.tab !== 'preview')
+    $('#pane-markdown').classList.toggle('hidden', tab.dataset.tab !== 'markdown')
+    if (focus) tab.focus()
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab))
+    tab.addEventListener('keydown', (event) => {
+      const last = tabs.length - 1
+      let next = null
+      if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1
+      else if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1
+      else if (event.key === 'Home') next = 0
+      else if (event.key === 'End') next = last
+      if (next === null) return
+      event.preventDefault()
+      selectTab(tabs[next], { focus: true })
     })
   })
 
