@@ -78,6 +78,9 @@ docker run -p 4173:4173 -e GITHUB_TOKEN=ghp_... skinline
 Set `PORT` to change the listening port. Serverless is possible but the in-memory cache and
 GitHub rate limits make a small always-on instance the better fit.
 
+Step-by-step instructions for Render, Fly.io, Railway, Docker Compose and a plain
+VPS with systemd are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## API
 
 | Endpoint | Purpose |
