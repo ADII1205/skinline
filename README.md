@@ -4,7 +4,7 @@
 
 No sign-in, no dashboard, no database. One Node process serves a builder UI and a set of
 SVG "section" endpoints that your README points at, so your profile stays in sync with
-your actual repositories, stars and contributions.
+your actual repositories, stars and contributions..
 
 ![skinline builder](docs/builder.png)
 
